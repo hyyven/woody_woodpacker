@@ -17,7 +17,7 @@ void	ft_error(t_data *data, char *msg)
 	char	*error_msg;
 
 	error_msg = ft_strjoin("[ERROR] ", msg);
-	perror(error_msg);
+	printf("[ERROR] %s\n", msg);
 	free(error_msg);
 	ft_clean(data);
 	exit(1);

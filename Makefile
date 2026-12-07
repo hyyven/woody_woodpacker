@@ -64,4 +64,10 @@ asm_test_c:				# to compile the c tester for the asm payload
 .PHONY: all clean fclean re run asm_compil asm_compil_tester
 
 
-# readelf -h <file> 		to check if x64 or x32
+# readelf -h <file> 		check if x64 or x32
+
+# objdump -x sample_64 > out64.txt		check headers modification
+# objdump -x woody > outwoo.txt			
+
+# hexdump -C sample_64 > out64.txt		check every modif
+# hexdump -C woody > outwoo.txt
