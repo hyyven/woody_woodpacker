@@ -58,7 +58,7 @@ Elf64_Addr	get_new_vaddr(t_data *data, Elf64_Ehdr *ehdr, Elf64_Phdr *phdr)
 	return (new_vaddr);
 }
 
-void	patch_placeholder(char *payload_buffer, Elf64_Addr old_entry, Elf64_Addr new_vaddr, unsigned long int payload_jmp_pos)
+void	patch_jmp_placeholder(char *payload_buffer, Elf64_Addr old_entry, Elf64_Addr new_vaddr, unsigned long int payload_jmp_pos)
 {
 	int				jmp_offset;
 
@@ -89,7 +89,7 @@ void	append_payload(t_data *data, Elf64_Addr old_entry, Elf64_Addr new_vaddr, un
 
 	printf("[INFO] appending payload to the elf file\n");
 	ft_memcpy(payload_buffer, PAYLOAD, PAYLOAD_SIZE);
-	patch_placeholder(payload_buffer, old_entry, new_vaddr, payload_jmp_pos);
+	patch_jmp_placeholder(payload_buffer, old_entry, new_vaddr, payload_jmp_pos);
 	printf("[DEBUG] basepayload: "); printf_map((unsigned char *)PAYLOAD, PAYLOAD_SIZE);
 	printf("[DEBUG] new payload: "); printf_map((unsigned char *)payload_buffer, PAYLOAD_SIZE);
 	printf("[DEBUG] old entry: 0x%lx, new vaddr: 0x%lx\n", old_entry, new_vaddr);
@@ -134,12 +134,15 @@ void	patch_note_segment(t_data *data, Elf64_Addr new_vaddr)
 			phdr[i].p_type = PT_LOAD; // segment type = PT_LOAD (eg. execut segment)
 			phdr[i].p_offset = data->map_size; // offset = end of file (where payload is in the file)
 			phdr[i].p_vaddr = new_vaddr; // where payload will be load in memory ???
+			phdr[i].p_paddr = new_vaddr; // here to be pretty
 			phdr[i].p_filesz = PAYLOAD_SIZE; // size of payload in the file
 			phdr[i].p_memsz = PAYLOAD_SIZE; // size of payload in memory (same as file because we want to load the whole payload in memory)
 			phdr[i].p_flags = PF_R | PF_X; // read and execute permissions for the payload segment
 			phdr[i].p_align = 0x1000; // align on page size (4096 bytes) for linux
+			return ;
 		}
 	}
+	ft_error(data, "PT_NOTE segment not found");
 }
 
 // find the offset of the oppcode jmp in the payload

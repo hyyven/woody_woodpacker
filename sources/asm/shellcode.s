@@ -26,7 +26,7 @@ _start:
 	mov rdx, [rsi + 16]			; read 16 next bytes of v_start_addr / rdx = rsi + 16 = v_start_addr + 16 = v_key
 
 	test rcx, rcx				; check if rcx size is zero 
-	jz end_decrypt				; if size is zero, JMP to end_decrypt / jz = jmp if not 0
+	jz end_decrypt				; if size is zero, JMP to end_decrypt / jz = jmp if 0
 
 decrypt_loop:
 	xor byte [rdi], dl			; XOR memory byte with low byte of key / dl = 8 last bits of rdx

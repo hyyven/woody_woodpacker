@@ -14,11 +14,7 @@
 
 void	ft_error(t_data *data, char *msg)
 {
-	char	*error_msg;
-
-	error_msg = ft_strjoin("[ERROR] ", msg);
 	printf("[ERROR] %s\n", msg);
-	free(error_msg);
 	ft_clean(data);
 	exit(1);
 }
@@ -31,5 +27,7 @@ void	ft_clean(t_data *data)
 		close(data->fd);
 	if (data->base_map)
 		munmap(data->base_map, data->map_size);
+	if (data->injected_map)
+		free(data->injected_map);
 	free(data);
 }
